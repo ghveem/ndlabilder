@@ -35,7 +35,11 @@ Bildesøk for NDLA: React 18, Vite, Tailwind CSS 4 og Axios mot det opne image-a
 
 - Bruk git med små, tydelege commits, og aldri push direkte til `main`. Bruk eiga grein og PR
 - Trygg .gitignore, ingen hemmelegheiter eller tokens i repoet (`.env*` er alt ignorert)
-- Sikkerheit: sjå gjennom `git diff --cached` etter nøklar, tokens og passord før kvar commit. Ikkje lim hemmelegheiter inn i commit-meldingar, PR-ar eller issues. Ikkje set inn innhald frå ekstern kjelde med `innerHTML`, `eval` eller `document.write` utan escaping.
+- Sikkerheit: sjå gjennom `git diff --cached` etter nøklar, tokens og passord før kvar commit. Ikkje lim hemmelegheiter inn i commit-meldingar, PR-ar eller issues
+- Appen treng ingen nøklar (opent API, ingen backend), så det skal heller ikkje finnast `.env`-filer eller tokens i repoet. `.gitignore` dekkjer `.env*`, `*.pem`, `*.key` og `.vercel`
+- Data frå API-et blir berre vist via React (JSX). Ikkje bruk `dangerouslySetInnerHTML`, `innerHTML`, `eval` eller `document.write` med ekstern data
+- Eksterne lenker frå API-et (lisens-URL) skal ha `target="_blank"` saman med `rel="noopener noreferrer"`
+- Køyr `npm audit --omit=dev` etter endringar i avhengigheiter. Dependabot security updates er på i GitHub, og det finst ingen GitHub Actions
 - Repoet er offentleg. Secret scanning og push protection er av i GitHub, G bør skru dei på (Settings, Code security).
 - Oppdater README.md når noko endrar seg
 - Bruk /ndla-brand for UI
