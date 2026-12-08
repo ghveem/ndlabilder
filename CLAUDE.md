@@ -26,6 +26,7 @@ Bildesøk for NDLA: React 18, Vite, Tailwind CSS 4 og Axios mot det opne image-a
 - Query-parametrane brukar bindestrek (`page-size`, `model-released`, `ai-generated`, `query-fields`), og `page` byrjar på 1
 - Filtrering skjer i API-et, ikkje i nettlesaren
 - «Berre opne lisensar» sender ingen `license`-parameter. API-et utelèt då `COPYRIGHTED` av seg sjølv. Inaktive bilete er skjulte med `inactive=false` til brukaren vel å vise dei
+- Søket sender alltid `fallback=false` (ingen reservespråk) og `language`, som er `*` for alle språk
 - Sortering blir sendt som `sort=-felt` (fallande) eller `sort=felt` (stigande)
 - Søkjeord, filter, språk og søkjefelt blir lagra i `search` og gjeld først når ein trykkjer Søk. Sortering, rekkjefølgje og treff per side gjeld med ein gong og set `page` til 1. Nye filter må difor inn i `startNewSearch`
 - `ai-generated` manglar på dei fleste bileta. Me kan difor berre filtrere *til* K.I.-genererte, ikkje *bort* frå dei
@@ -38,9 +39,9 @@ Bildesøk for NDLA: React 18, Vite, Tailwind CSS 4 og Axios mot det opne image-a
 - Sikkerheit: sjå gjennom `git diff --cached` etter nøklar, tokens og passord før kvar commit. Ikkje lim hemmelegheiter inn i commit-meldingar, PR-ar eller issues
 - Appen treng ingen nøklar (opent API, ingen backend), så det skal heller ikkje finnast `.env`-filer eller tokens i repoet. `.gitignore` dekkjer `.env*`, `*.pem`, `*.key` og `.vercel`
 - Data frå API-et blir berre vist via React (JSX). Ikkje bruk `dangerouslySetInnerHTML`, `innerHTML`, `eval` eller `document.write` med ekstern data
-- Eksterne lenker frå API-et (lisens-URL) skal ha `target="_blank"` saman med `rel="noopener noreferrer"`
+- Eksterne lenker frå API-et (lisens-URL) skal ha `target="_blank"` saman med `rel="noopener noreferrer"`. URL-ar frå API-et (`license.url`, `imageUrl`) blir sette rett inn i `href` og `src` utan kontroll av skjema, så ikkje bruk dei i nye stader utan å sjekke at dei startar med `https://`
 - Køyr `npm audit --omit=dev` etter endringar i avhengigheiter. Dependabot security updates er på i GitHub, og det finst ingen GitHub Actions
-- Repoet er offentleg. Secret scanning og push protection er av i GitHub, G bør skru dei på (Settings, Code security).
+- Repoet er offentleg. Secret scanning og push protection er av i GitHub (sjekka 2026-12-07). Eigaren bør skru dei på (Settings, Code security). Ikkje endre GitHub-innstillingar frå Claude
 - Oppdater README.md når noko endrar seg
 - Bruk /ndla-brand for UI
 - Skriv nynorsk, utan tankestrek, bruk «me» og «K.I.»
